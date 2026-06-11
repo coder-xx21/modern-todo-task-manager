@@ -127,12 +127,14 @@ const DashboardController = {
     const prioritySelect = document.getElementById('quick-task-priority');
     const catSelect = document.getElementById('quick-task-category');
     const dateInput = document.getElementById('quick-task-date');
+    const timeInput = document.getElementById('quick-task-time');
 
     const title = titleInput.value.trim();
     if (!title) return;
 
     // Fallback date: today
     const dueDate = dateInput.value || new Date().toISOString().split('T')[0];
+    const dueTime = timeInput.value || '12:00';
 
     const newTask = {
       title,
@@ -140,7 +142,7 @@ const DashboardController = {
       priority: prioritySelect.value,
       category: catSelect.value || 'Personal',
       dueDate,
-      dueTime: '12:00', // default quick task to noon
+      dueTime,
       status: 'todo'
     };
 
@@ -149,6 +151,7 @@ const DashboardController = {
     // Reset inputs
     titleInput.value = '';
     dateInput.value = '';
+    if (timeInput) timeInput.value = '';
     
     // Custom chime feedback for adding task
     try {
